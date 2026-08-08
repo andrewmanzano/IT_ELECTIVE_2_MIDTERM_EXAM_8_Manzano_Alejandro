@@ -1,0 +1,28 @@
+﻿@model Manzano_Conference_Attendee_Monitoring_System.Models.Attendee
+
+<h2>Record Check-Out</h2>
+<hr />
+
+<p style="color: red;">
+    <strong>Are you sure you want to check out this attendee?</strong>
+</p>
+
+<p>
+    <strong>Ticket Number:</strong> @Model.TicketNumber
+</p>
+
+<p>
+    <strong>Name:</strong> @Model.FirstName @Model.LastName
+</p>
+
+<p>
+    <strong>Check-In Time:</strong> @Model.CheckInTime.ToString("g")
+</p>
+
+<form asp-action="ConfirmCheckOut" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <p>
+        <button type="submit" class="btn btn-danger">Confirm Check-Out</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </p>
+</form>

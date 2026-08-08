@@ -1,0 +1,59 @@
+﻿@model Manzano_Conference_Attendee_Monitoring_System.Models.Attendee
+
+<h2>Attendee Details</h2>
+<hr />
+
+<p>
+    <strong>Ticket Number:</strong> @Model.TicketNumber
+</p>
+
+<p>
+    <strong>Full Name:</strong> @Model.FirstName @Model.LastName
+</p>
+
+<p>
+    <strong>Organization:</strong> @Model.Organization
+</p>
+
+<p>
+    <strong>Contact:</strong> @Model.ContactNumber
+</p>
+
+<p>
+    <strong>Email:</strong> @Model.Email
+</p>
+
+<p>
+    <strong>Event Name:</strong> @Model.EventName
+</p>
+
+<p>
+    <strong>Check-In Time:</strong> @Model.CheckInTime.ToString("g")
+</p>
+
+<p>
+    <strong>Check-Out Time:</strong>
+    @if (Model.CheckOutTime != null)
+    {
+        @Model.CheckOutTime.Value.ToString("g")
+    }
+    else
+    {
+        <span>N/A</span>
+    }
+</p>
+
+<p>
+    <strong>Status:</strong> @Model.Status
+</p>
+
+<p>
+    <strong>Notes:</strong> @Model.Notes
+</p>
+
+<hr />
+
+<p>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+</p>

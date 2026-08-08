@@ -1,0 +1,35 @@
+﻿@model Manzano_Conference_Attendee_Monitoring_System.Models.Account
+
+<div class="d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="card shadow-sm p-4" style="width: 100%; max-width: 400px; border-top: 5px solid #7464BC; border-radius: 8px; background-color: #87CEEB;">
+
+        <h2 class="text-center text-dark mb-3">Login Staff</h2>
+        <hr />
+
+        @if (ViewBag.Error != null)
+        {
+            <p style="color: red; font-weight: bold; text-align: center;">@ViewBag.Error</p>
+        }
+
+        <form asp-action="Login" method="post">
+            <p>
+                <strong style="color: #495057;">Username:</strong> <br />
+                <input type="text" name="username" class="form-control" placeholder="Enter username" />
+            </p>
+
+            <p>
+                <strong style="color: #495057;">Password:</strong> <br />
+                <input type="password" name="password" class="form-control" placeholder="Enter password" />
+            </p>
+
+            <p class="text-center mt-3">
+                <button type="submit" class="btn btn-87CEEB w-100 fw-bold" style="background-color: #7464BC; border: 2px solid #0a58ca;">Login</button>
+            </p>
+        </form>
+
+        <p class="text-center mb-0 mt-2">
+            No account yet? <a asp-action="Register" class="text-decoration-none fw-bold">Register here</a>
+        </p>
+
+    </div>
+</div>

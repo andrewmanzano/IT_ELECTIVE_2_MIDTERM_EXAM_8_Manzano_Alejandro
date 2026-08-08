@@ -1,0 +1,70 @@
+﻿@model Manzano_Conference_Attendee_Monitoring_System.Models.Attendee
+
+@{
+    ViewData["Title"] = "New Attendee Check-In";
+}
+
+<div class="container mt-4 d-flex justify-content-center">
+    <div class="card shadow-sm p-4" style="width: 100%; max-width: 550px; background-color: #f0fdf4; border: 2px solid #bbf7d0; border-radius: 10px;">
+
+        <h2 class="text-center mb-3" style="color: #15803d;">New Attendee Check-In</h2>
+        <hr style="border-top: 2px solid #bbf7d0;" />
+
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+        <form asp-action="Create" method="post">
+            <p>
+                <strong style="color: #166534;">Ticket Number:</strong> <br />
+                <input asp-for="TicketNumber" class="form-control mt-1" />
+                <span asp-validation-for="TicketNumber" class="text-danger"></span>
+            </p>
+
+            <p>
+                <strong style="color: #166534;">First Name:</strong> <br />
+                <input asp-for="FirstName" class="form-control mt-1" />
+                <span asp-validation-for="FirstName" class="text-danger"></span>
+            </p>
+
+            <p>
+                <strong style="color: #166534;">Last Name:</strong> <br />
+                <input asp-for="LastName" class="form-control mt-1" />
+                <span asp-validation-for="LastName" class="text-danger"></span>
+            </p>
+
+            <p>
+                <strong style="color: #166534;">Organization:</strong> <br />
+                <input asp-for="Organization" class="form-control mt-1" />
+                <span asp-validation-for="Organization" class="text-danger"></span>
+            </p>
+
+            <p>
+                <strong style="color: #166534;">Contact Number:</strong> <br />
+                <input asp-for="ContactNumber" class="form-control mt-1" />
+                <span asp-validation-for="ContactNumber" class="text-danger"></span>
+            </p>
+
+            <p>
+                <strong style="color: #166534;">Email:</strong> <br />
+                <input asp-for="Email" class="form-control mt-1" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </p>
+
+            <p>
+                <strong style="color: #166534;">Event Name:</strong> <br />
+                <input asp-for="EventName" class="form-control mt-1" />
+                <span asp-validation-for="EventName" class="text-danger"></span>
+            </p>
+
+            <p>
+                <strong style="color: #166534;">Notes:</strong> <br />
+                <textarea asp-for="Notes" class="form-control mt-1" rows="2"></textarea>
+            </p>
+
+            <p class="text-center mt-4">
+                <button type="submit" class="btn text-white fw-bold px-4 me-2" style="background-color: #16a34a; border: none;">Save Check-In</button>
+                <a asp-action="Index" class="btn btn-outline-secondary px-4">Cancel</a>
+            </p>
+        </form>
+
+    </div>
+</div>
